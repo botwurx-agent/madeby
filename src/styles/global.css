@@ -126,16 +126,21 @@ figure {
   line-height: 0;
 }
 
-/* The wordmark PNG; height sets its size, width follows. */
+/* The logo PNG (wordmark + MEDIA INC); height sets its size, width follows. */
 .logo-img {
   display: block;
   width: auto;
-  height: 15px;
+  height: 30px;
   transition: opacity 0.3s var(--ease-out);
 }
 
 .logo:hover .logo-img {
   opacity: 0.8;
+}
+
+/* Phones get the logo without MEDIA INC (see the 640px breakpoint). */
+.logo-img-compact {
+  display: none;
 }
 
 .nav {
@@ -239,14 +244,25 @@ body:has(.hero) .nav {
     --nav-h: 60px;
   }
   .nav-links {
-    gap: 0.9rem;
+    gap: 0.7rem;
   }
   .nav-link {
     font-size: 10.5px;
     letter-spacing: 0.04em;
   }
-  .logo-img {
-    height: 12px;
+  .logo-img-full {
+    display: none;
+  }
+  .logo-img-compact {
+    display: block;
+    height: 9px;
+  }
+}
+
+/* The narrowest phones: tighten the menu so "About us" stays on one line. */
+@media (max-width: 370px) {
+  .nav-links {
+    gap: 0.5rem;
   }
 }
 
@@ -1915,8 +1931,8 @@ body:has(.hero) .nav {
   color: var(--dim);
 }
 
-.footer .logo-img {
-  height: 13px;
+.footer .logo-img-full {
+  height: 26px;
 }
 
 .footer-social {
