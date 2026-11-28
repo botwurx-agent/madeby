@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import logo from '../assets/brand/madeby-logo-white.png';
+import logo from '../assets/brand/madeby-logo-orange.png';
 
-/** MADEBY: wordmark - white letters, amber colon (the only orange on the page at rest). */
+/** MADEBY: wordmark - amber letters, white colon. madeby-logo-white.png (white letters, amber colon) is the alternative. */
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <Link href="/" className={`logo ${className}`} aria-label="MadeBy home">
