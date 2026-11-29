@@ -1,3 +1,4 @@
+import robotController from '../assets/story-robot-controller.webp';
 import wienerschnitzelSet from '../assets/story-wienerschnitzel-set.webp';
 import beachCheers from '../assets/polaroids/beach-cheers.webp';
 import beachDayWide from '../assets/polaroids/beach-day-wide.webp';
@@ -13,7 +14,6 @@ import shipwreckSet from '../assets/polaroids/shipwreck-set.webp';
 import slateDelTaco from '../assets/polaroids/slate-del-taco.webp';
 import sunsetBeach from '../assets/polaroids/sunset-beach.webp';
 import videoVillage from '../assets/polaroids/video-village.webp';
-import poppiBts from '../assets/bts-poppi.webp';
 import alPastorBts from '../assets/bts-al-pastor.webp';
 import delTacoBts from '../assets/bts-del-taco.webp';
 import liquidIvBts from '../assets/bts-liquid-iv.webp';
@@ -101,8 +101,8 @@ export const CHAPTERS: Chapter[] = [
     take: '03',
     title: 'Enter the robot',
     body: 'Food moves fast and never moves the same way twice. So Steve took on motion control, and a robot arm joined the crew: repeatable moves, perfect passes, the same pour shot a dozen ways.',
-    media: { img: poppiBts },
-    caption: 'Poppi, prepping a robot pass',
+    media: { img: robotController, video: '/media/bts/robot-controller-loop.mp4' },
+    caption: 'Driving the robot arm, controller in hand',
     portrait: true,
   },
   {
