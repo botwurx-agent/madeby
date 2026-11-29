@@ -1,3 +1,4 @@
+import wienerschnitzelSet from '../assets/story-wienerschnitzel-set.webp';
 import beachCheers from '../assets/polaroids/beach-cheers.webp';
 import beachDayWide from '../assets/polaroids/beach-day-wide.webp';
 import callingTheShot from '../assets/polaroids/calling-the-shot.webp';
@@ -23,9 +24,9 @@ import { WORK } from './work';
  * The About page (/about). Everything here is plain copy and pictures, so the
  * story can be rewritten without touching the layout.
  *
- * DRAFT: the chapter copy below is a first pass written around what we know
- * (who does what on set). Swap in the real story: where Steve and Fred met,
- * the first job together, when Greg came on. A chapter with an empty `media`
+ * Chapters 01-02 tell the real start: Steve, Fred and Greg met on a five-day
+ * Wienerschnitzel shoot in January 2025 and worked together again soon after.
+ * Chapters 03-05 are still a first pass. A chapter with an empty `media`
  * shows a "photo coming soon" frame until a picture is added.
  */
 
@@ -83,14 +84,15 @@ export const CHAPTERS: Chapter[] = [
   {
     take: '01',
     title: 'Where it started',
-    body: 'Steve and Fred met years before MadeBy had a name. What stuck was a shared habit: both would rather spend another hour on one frame than ship ten that were only fine.',
-    media: {},
-    caption: 'Where we met: photo coming soon',
+    body: 'January 2025. A Wienerschnitzel commercial, five days long. In this business that is a marathon: twelve-hour days with the same people, and plenty of chances for things to go sideways. They never did. Steve, Fred and Greg clicked from the first day. It felt like a natural fit, and the respect for each other\u2019s work was there from the start.',
+    media: { img: wienerschnitzelSet },
+    caption: 'Wienerschnitzel, January 2025',
+    portrait: true,
   },
   {
     take: '02',
-    title: 'The first job together',
-    body: 'The first job together settled the roles that still run every shoot. Fred calls the shots and the camera. Steve produces the day and keeps it on the rails.',
+    title: 'Back on set',
+    body: 'Not long after, another project put the three of them back on the same set, and it picked up right where Wienerschnitzel left off. That job settled the roles that still run every shoot. Fred calls the shots and the camera. Steve produces the day and keeps it on the rails.',
     media: { img: delTacoBts, video: '/media/bts/del-taco-bts-loop.mp4' },
     caption: 'Del Taco, on set',
     portrait: true,
@@ -106,7 +108,7 @@ export const CHAPTERS: Chapter[] = [
   {
     take: '04',
     title: 'Greg finds the light',
-    body: 'Then Greg came on. Every set since carries his touch: light that looks like it was always there, built fast from whatever the room gives him.',
+    body: 'Greg has lit every set since that first shoot, and every frame carries his touch: light that looks like it was always there, built fast from whatever the room gives him.',
     media: { img: liquidIvBts, video: '/media/bts/liquid-iv-bts-loop.mp4' },
     caption: 'Liquid I.V., lighting the tabletop',
     portrait: true,
