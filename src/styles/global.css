@@ -2208,7 +2208,26 @@ body:has(.hero) .nav {
   touch-action: none;
   user-select: none;
   transform: translate(var(--tx), var(--ty)) rotate(var(--r));
-  transition: transform 0.45s var(--ease-out);
+  /* --dly is when this card leaves the pile (set per card in AboutPage) */
+  transition:
+    transform 0.45s var(--ease-out),
+    left 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) var(--dly),
+    top 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) var(--dly);
+}
+
+/*
+ * Entrance, step 1: before the board is in view every card sits in a messy
+ * pile in the middle. When it arrives (.is-in) they are dealt off the top of
+ * the pile, one by one, out to their spots.
+ */
+.photo-table:not(.is-in) .polaroid {
+  left: calc(var(--pile-x) + var(--jx));
+  top: calc(var(--pile-y) + var(--jy));
+}
+
+.photo-table {
+  --pile-x: 43%;
+  --pile-y: 26%;
 }
 
 /* Wind sway (set every frame from AboutPage): pivots on the tape at the top. */
@@ -2229,13 +2248,13 @@ body:has(.hero) .nav {
   background: #f1efe9;
   border-radius: 3px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+  /* in the pile each card has its own messy angle; it straightens as it lands */
   opacity: 0;
-  transform: translateY(-40px) scale(1.08);
+  transform: rotate(var(--pile-r)) scale(1.04);
   transition:
-    opacity 0.6s var(--ease-out),
-    transform 0.9s var(--ease-out),
+    opacity 0.35s var(--ease-out),
+    transform 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) var(--dly),
     box-shadow 0.3s;
-  transition-delay: calc(var(--i) * 90ms);
 }
 
 .photo-table.is-in .polaroid-inner {
@@ -2260,6 +2279,27 @@ body:has(.hero) .nav {
 .polaroid-photo img {
   object-fit: cover;
   pointer-events: none;
+  /* step 2: the picture develops once the card has landed */
+  filter: saturate(0.15) contrast(0.55) brightness(1.35) sepia(0.35);
+  transition: filter 2.2s ease-out calc(var(--dly) + 0.75s);
+}
+
+/* the milky grey-green of a fresh instant photo, fading as it develops */
+.polaroid-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #c7cdbd, #aeb7a6);
+  pointer-events: none;
+  transition: opacity 1.8s ease-out calc(var(--dly) + 0.75s);
+}
+
+.photo-table.is-in .polaroid-photo img {
+  filter: none;
+}
+
+.photo-table.is-in .polaroid-photo::after {
+  opacity: 0;
 }
 
 /* Caption written on the polaroid with a black marker. */
@@ -2274,6 +2314,17 @@ body:has(.hero) .nav {
   text-align: center;
   transform: rotate(-1.5deg);
   opacity: 0.92;
+}
+
+/* step 3: the caption is written on, left to right, as the photo develops */
+.polaroid-caption > span {
+  display: inline-block;
+  clip-path: inset(-20% 100% -20% 0);
+  transition: clip-path 0.9s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--dly) + 1.5s);
+}
+
+.photo-table.is-in .polaroid-caption > span {
+  clip-path: inset(-20% -5% -20% 0);
 }
 
 /* A strip of masking tape holding each photo to the board. */
@@ -2913,6 +2964,10 @@ body:has(.hero) .nav {
   .photo-table {
     height: calc(5 * 46vw + 2rem);
   }
+  .photo-table {
+    --pile-x: 33%;
+    --pile-y: 5%;
+  }
   .polaroid {
     left: var(--mx);
     top: var(--my);
@@ -2930,5 +2985,35 @@ body:has(.hero) .nav {
   .chapter-frame {
     clip-path: none;
     transform: none;
+  }
+  /* Polaroids: no pile, no developing, no writing; they simply fade in. */
+  .photo-table .polaroid {
+    transition: none;
+  }
+  .photo-table:not(.is-in) .polaroid {
+    left: var(--x);
+    top: var(--y);
+  }
+  .polaroid-inner {
+    transform: none;
+    transition: opacity 0.6s;
+  }
+  .polaroid-photo img {
+    filter: none;
+    transition: none;
+  }
+  .polaroid-photo::after {
+    display: none;
+  }
+  .polaroid-caption > span {
+    clip-path: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 700px) {
+  .photo-table:not(.is-in) .polaroid {
+    left: var(--mx);
+    top: var(--my);
   }
 }

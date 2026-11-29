@@ -162,6 +162,12 @@ function PhotoTable() {
             ['--ty' as string]: `${pos[i].y}px`,
             ['--r' as string]: `${pos[i].r}deg`,
             ['--tape' as string]: `${i % 3 === 0 ? 4 : i % 3 === 1 ? -3 : 1}deg`,
+            // Entrance: dealt off the top of the pile (last card first), each with
+            // its own messy spot and angle in the pile.
+            ['--dly' as string]: `${(POLAROIDS.length - 1 - i) * 0.11}s`,
+            ['--pile-r' as string]: `${((i * 47) % 31) - 15}deg`,
+            ['--jx' as string]: `${((i * 13) % 7) - 3}%`,
+            ['--jy' as string]: `${((i * 29) % 5) - 2}%`,
           }}
           onPointerDown={down(i)}
           onPointerMove={move}
@@ -182,7 +188,9 @@ function PhotoTable() {
                   style={p.focus ? { objectPosition: p.focus } : undefined}
                 />
               </div>
-              <span className="polaroid-caption">{p.caption}</span>
+              <span className="polaroid-caption">
+                <span>{p.caption}</span>
+              </span>
             </div>
           </div>
         </div>
