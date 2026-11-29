@@ -55,8 +55,8 @@ function useScrollWind(
     let wind = 0;
     let target = 0;
     let raf = 0;
-    const MAX_SWING = 2.6; // degrees of rotation at full gust
-    const MAX_LIFT = 7; // degrees the bottom edge tips toward you
+    const MAX_SWING = 3.8; // degrees of rotation at full gust
+    const MAX_LIFT = 10; // degrees the bottom edge tips toward you
 
     const frame = (now: number) => {
       raf = 0;
@@ -64,7 +64,7 @@ function useScrollWind(
       const v = y - lastY;
       lastY = y;
       // Faster scrolling = stronger gust; direction follows the scroll.
-      target = Math.max(-1, Math.min(1, v / 45));
+      target = Math.max(-1, Math.min(1, v / 35));
       wind += (target - wind) * (Math.abs(target) > Math.abs(wind) ? 0.12 : 0.028);
       const t = now / 1000;
       cards.current.forEach((el, i) => {
