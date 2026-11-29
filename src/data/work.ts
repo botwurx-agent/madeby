@@ -5,6 +5,7 @@ import caliSqueeze from '../assets/projects/cali-squeeze.webp';
 import cheetosQueso from '../assets/projects/cheetos-queso.webp';
 import cosoriJuni from '../assets/projects/cosori-juni.webp';
 import delDoradoChicken from '../assets/projects/del-dorado-chicken.webp';
+import haagenDazs from '../assets/projects/haagen-dazs.webp';
 import hydrascience from '../assets/projects/hydrascience.webp';
 import hintRebrand from '../assets/projects/hint-rebrand.webp';
 import kettleAndFire from '../assets/projects/kettle-and-fire.webp';
@@ -239,6 +240,20 @@ const ALL_WORK: WorkSample[] = [
     full: blob('work/cheetos-queso.mp4'),
     services: ['Production', 'Tabletop', 'Food Styling', 'Post'],
     desc: 'A 10-second hit for the Del Taco × Cheetos Queso menu. Burritos, a slow queso dip and a loaded nacho build. Orange on orange.',
+    featured: true,
+  },
+  {
+    id: 'haagen-dazs-bars',
+    title: 'Milk Chocolate Almond Bars',
+    client: 'Häagen-Dazs',
+    category: 'Commercial',
+    year: '2025',
+    img: haagenDazs,
+    video: '/media/work/haagen-dazs-loop.mp4',
+    // The source file has no sound. Lives in /public for now; can move to the Blob store like the others.
+    full: '/media/work/haagen-dazs.mp4',
+    services: ['Direction', 'Tabletop', 'Food Styling'],
+    desc: 'Fifteen seconds for Häagen-Dazs Vanilla Milk Chocolate Almond ice cream bars. A snack table, friends reaching in from every side, then the hero bar beside its box.',
     featured: true,
   },
 ];
