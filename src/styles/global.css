@@ -2201,7 +2201,9 @@ body:has(.hero) .nav {
 
 .polaroid {
   position: absolute;
-  width: clamp(140px, 17vw, 250px);
+  left: var(--x);
+  top: var(--y);
+  width: clamp(120px, 13.6vw, 205px);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -2215,6 +2217,7 @@ body:has(.hero) .nav {
 }
 
 .polaroid-inner {
+  position: relative;
   display: block;
   padding: 7% 7% 0;
   background: #f1efe9;
@@ -2253,15 +2256,34 @@ body:has(.hero) .nav {
   pointer-events: none;
 }
 
+/* Caption written on the polaroid with a black marker. */
 .polaroid-caption {
   display: block;
-  padding: 0.7em 0 0.9em;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(10px, 0.85vw, 12px);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #2a2a2a;
+  /* side padding keeps the writing clear of a neighbour that overlaps the edge */
+  padding: 0.45em 8% 0.7em;
+  font-family: var(--font-marker), 'Permanent Marker', cursive;
+  font-size: clamp(13px, 1.25vw, 19px);
+  line-height: 1.15;
+  color: #1b1b1d;
   text-align: center;
+  transform: rotate(-1.5deg);
+  opacity: 0.92;
+}
+
+/* A strip of masking tape holding each photo to the board. */
+.polaroid-inner::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 34%;
+  height: 20px;
+  transform: translateX(-50%) rotate(var(--tape, -3deg));
+  background: rgba(232, 222, 196, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  clip-path: polygon(2% 0, 98% 4%, 100% 96%, 0 100%, 3% 50%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .table-hint {
@@ -2877,6 +2899,21 @@ body:has(.hero) .nav {
   }
   .polaroid {
     width: 32vw;
+  }
+}
+
+/* Phones: a taller board with the photos in three loose columns. */
+@media (max-width: 700px) {
+  .photo-table {
+    height: calc(5 * 46vw + 2rem);
+  }
+  .polaroid {
+    left: var(--mx);
+    top: var(--my);
+    width: 31vw;
+  }
+  .polaroid-caption {
+    font-size: 12px;
   }
 }
 

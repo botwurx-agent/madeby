@@ -1,13 +1,21 @@
+import beachCheers from '../assets/polaroids/beach-cheers.webp';
+import beachDayWide from '../assets/polaroids/beach-day-wide.webp';
+import callingTheShot from '../assets/polaroids/calling-the-shot.webp';
+import checkingTheFrame from '../assets/polaroids/checking-the-frame.webp';
+import delTacoLoungeSet from '../assets/polaroids/del-taco-lounge-set.webp';
+import parkingLotShoot from '../assets/polaroids/parking-lot-shoot.webp';
+import poolsideShoot from '../assets/polaroids/poolside-shoot.webp';
+import riggingTheBeach from '../assets/polaroids/rigging-the-beach.webp';
+import robotArmKitchen from '../assets/polaroids/robot-arm-kitchen.webp';
+import rollingOnTheBeach from '../assets/polaroids/rolling-on-the-beach.webp';
+import shipwreckSet from '../assets/polaroids/shipwreck-set.webp';
+import slateDelTaco from '../assets/polaroids/slate-del-taco.webp';
+import sunsetBeach from '../assets/polaroids/sunset-beach.webp';
+import videoVillage from '../assets/polaroids/video-village.webp';
 import poppiBts from '../assets/bts-poppi.webp';
-import onSet from '../assets/about-on-set.webp';
 import alPastorBts from '../assets/bts-al-pastor.webp';
 import delTacoBts from '../assets/bts-del-taco.webp';
-import hintBts from '../assets/bts-hint.webp';
 import liquidIvBts from '../assets/bts-liquid-iv.webp';
-import mezclaBts from '../assets/bts-mezcla.webp';
-import fredPortrait from '../assets/team/fred.webp';
-import gregPortrait from '../assets/team/greg.webp';
-import stevePortrait from '../assets/team/steve.webp';
 import type { MediaSource } from './media';
 import { WORK } from './work';
 
@@ -37,15 +45,28 @@ export interface Polaroid {
   focus?: string;
 }
 
-/** Photos scattered on the table at the top of the page. Visitors can drag them around. */
+/**
+ * Photos pinned to the memory board at the top of the page, each with a
+ * hand-written caption. Visitors can pick them up and move them around.
+ * x / y are the starting spot (% of the board), r the starting tilt.
+ */
 export const POLAROIDS: Polaroid[] = [
-  { img: onSet, caption: 'On set', x: 4, y: 8, r: -7 },
-  { img: stevePortrait, caption: 'Steve', x: 25, y: 4, r: -3, focus: '50% 15%' },
-  { img: mezclaBts, caption: 'Mezcla, on location', x: 15, y: 52, r: 5 },
-  { img: fredPortrait, caption: 'Fred', x: 45, y: 12, r: 6, focus: '50% 15%' },
-  { img: hintBts, caption: 'Hint, sky set', x: 37, y: 50, r: -6 },
-  { img: delTacoBts, caption: 'Del Taco', x: 60, y: 54, r: 3 },
-  { img: gregPortrait, caption: 'Greg', x: 76, y: 6, r: -4, focus: '50% 15%' },
+  // top row
+  { img: slateDelTaco, caption: 'Scene 212, take\u00a01', x: 0.5, y: 4, r: -6 },
+  { img: sunsetBeach, caption: 'Chasing golden hour', x: 14.5, y: 9, r: 4, focus: '47% 70%' },
+  { img: shipwreckSet, caption: 'The shipwreck set', x: 28, y: 3, r: -3 },
+  { img: callingTheShot, caption: 'Calling the shot', x: 42, y: 8, r: 5, focus: '50% 30%' },
+  { img: delTacoLoungeSet, caption: 'Del Taco hangout', x: 56, y: 2, r: -5 },
+  { img: robotArmKitchen, caption: 'Me + the robot', x: 70, y: 7, r: 3, focus: '40% 62%' },
+  { img: beachCheers, caption: 'Cheers!', x: 84, y: 3, r: -4, focus: '58% 50%' },
+  // bottom row
+  { img: checkingTheFrame, caption: 'Checking the frame', x: 1.5, y: 52, r: 5, focus: '40% 55%' },
+  { img: parkingLotShoot, caption: 'Rain or shine', x: 15.5, y: 47, r: -4 },
+  { img: riggingTheBeach, caption: 'Building the set', x: 29, y: 54, r: 6, focus: '50% 55%' },
+  { img: videoVillage, caption: 'Video village', x: 43, y: 49, r: -3 },
+  { img: beachDayWide, caption: 'Beach day', x: 57, y: 55, r: 4 },
+  { img: poolsideShoot, caption: 'Poolside', x: 71, y: 48, r: -6 },
+  { img: rollingOnTheBeach, caption: 'Rolling!', x: 84.5, y: 53, r: 3 },
 ];
 
 export interface Chapter {

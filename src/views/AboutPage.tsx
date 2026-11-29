@@ -13,6 +13,22 @@ import { prefersReducedMotion, useInView } from '../lib/hooks';
 /* The table: photos you can pick up and move around.                  */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Phones get their own arrangement: three loose columns on a taller board,
+ * with a little jitter so it still looks pinned up by hand.
+ */
+function phoneSpot(i: number) {
+  const perRow = 3;
+  const row = Math.floor(i / perRow);
+  const inRow = i % perRow;
+  const rowCount = Math.min(perRow, POLAROIDS.length - row * perRow);
+  const cols = rowCount === perRow ? [1.5, 33, 64] : rowCount === 2 ? [17, 49] : [33];
+  const rows = Math.ceil(POLAROIDS.length / perRow);
+  const jx = ((i * 37) % 3) - 1;
+  const jy = ((i * 53) % 4) - 1.5;
+  return { x: cols[inRow] + jx, y: 1.5 + row * (96 / rows) + jy };
+}
+
 function PhotoTable() {
   const [pos, setPos] = useState(() => POLAROIDS.map((p) => ({ x: 0, y: 0, r: p.r, z: 1 })));
   const [held, setHeld] = useState<number | null>(null);
@@ -59,13 +75,16 @@ function PhotoTable() {
           key={p.caption}
           className={`polaroid${held === i ? ' is-held' : ''}`}
           style={{
-            left: `${p.x}%`,
-            top: `${p.y}%`,
+            ['--x' as string]: `${p.x}%`,
+            ['--y' as string]: `${p.y}%`,
+            ['--mx' as string]: `${phoneSpot(i).x}%`,
+            ['--my' as string]: `${phoneSpot(i).y}%`,
             zIndex: pos[i].z,
             ['--i' as string]: i,
             ['--tx' as string]: `${pos[i].x}px`,
             ['--ty' as string]: `${pos[i].y}px`,
             ['--r' as string]: `${pos[i].r}deg`,
+            ['--tape' as string]: `${i % 3 === 0 ? 4 : i % 3 === 1 ? -3 : 1}deg`,
           }}
           onPointerDown={down(i)}
           onPointerMove={move}
