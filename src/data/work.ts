@@ -250,8 +250,8 @@ const ALL_WORK: WorkSample[] = [
     year: '2025',
     img: haagenDazs,
     video: '/media/work/haagen-dazs-loop.mp4',
-    // The source file has no sound. Lives in /public for now; can move to the Blob store like the others.
-    full: '/media/work/haagen-dazs.mp4',
+    // The source file has no sound.
+    full: blob('work/haagen-dazs.mp4'),
     services: ['Direction', 'Tabletop', 'Food Styling'],
     desc: 'Fifteen seconds for Häagen-Dazs Vanilla Milk Chocolate Almond ice cream bars. A snack table, friends reaching in from every side, then the hero bar beside its box.',
     featured: true,
