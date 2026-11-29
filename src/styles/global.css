@@ -2228,6 +2228,8 @@ body:has(.hero) .nav {
 .photo-table {
   --pile-x: 43%;
   --pile-y: 26%;
+  /* how long a photo (and its caption) takes to develop after it lands */
+  --develop: 1.3s;
 }
 
 /* Wind sway (set every frame from AboutPage): pivots on the tape at the top. */
@@ -2281,7 +2283,7 @@ body:has(.hero) .nav {
   pointer-events: none;
   /* step 2: the picture develops once the card has landed */
   filter: saturate(0.15) contrast(0.55) brightness(1.35) sepia(0.35);
-  transition: filter 2.2s ease-out calc(var(--dly) + 0.75s);
+  transition: filter var(--develop) ease-out calc(var(--dly) + 0.75s);
 }
 
 /* the milky grey-green of a fresh instant photo, fading as it develops */
@@ -2291,7 +2293,7 @@ body:has(.hero) .nav {
   inset: 0;
   background: linear-gradient(160deg, #c7cdbd, #aeb7a6);
   pointer-events: none;
-  transition: opacity 1.8s ease-out calc(var(--dly) + 0.75s);
+  transition: opacity var(--develop) ease-out calc(var(--dly) + 0.75s);
 }
 
 .photo-table.is-in .polaroid-photo img {
@@ -2316,15 +2318,14 @@ body:has(.hero) .nav {
   opacity: 0.92;
 }
 
-/* step 3: the caption is written on, left to right, as the photo develops */
+/* the caption fades up together with the photo, at the same pace */
 .polaroid-caption > span {
-  display: inline-block;
-  clip-path: inset(-20% 100% -20% 0);
-  transition: clip-path 0.9s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--dly) + 1.5s);
+  opacity: 0;
+  transition: opacity var(--develop) ease-out calc(var(--dly) + 0.75s);
 }
 
 .photo-table.is-in .polaroid-caption > span {
-  clip-path: inset(-20% -5% -20% 0);
+  opacity: 1;
 }
 
 /* A strip of masking tape holding each photo to the board. */
@@ -3006,7 +3007,7 @@ body:has(.hero) .nav {
     display: none;
   }
   .polaroid-caption > span {
-    clip-path: none;
+    opacity: 1;
     transition: none;
   }
 }
