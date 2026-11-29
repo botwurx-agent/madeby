@@ -2870,11 +2870,12 @@ body:has(.hero) .nav {
   font-weight: 500;
   letter-spacing: -0.05em;
   white-space: nowrap;
+  color: var(--orange);
   transition: color 0.3s;
 }
 
 .marquee-item:hover {
-  color: var(--orange);
+  color: var(--fg);
 }
 
 .marquee-item i {
