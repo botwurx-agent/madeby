@@ -2881,7 +2881,7 @@ body:has(.hero) .nav {
 .marquee-item i {
   font-style: normal;
   font-size: 0.4em;
-  color: var(--orange);
+  color: var(--fg);
 }
 
 @keyframes marquee {
