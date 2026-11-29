@@ -2211,6 +2211,12 @@ body:has(.hero) .nav {
   transition: transform 0.45s var(--ease-out);
 }
 
+/* Wind sway (set every frame from AboutPage): pivots on the tape at the top. */
+.polaroid-sway {
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
 .polaroid.is-held {
   cursor: grabbing;
   transition: none;

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { Media } from '../components/Media';
 import { SplitText } from '../components/SplitText';
 import { ABOUT_INTRO, ABOUT_TITLE, CHAPTERS, CLIENTS, POLAROIDS, STATS, type Chapter } from '../data/story';
@@ -29,6 +29,77 @@ function phoneSpot(i: number) {
   return { x: cols[inRow] + jx, y: 1.5 + row * (96 / rows) + jy };
 }
 
+/**
+ * A gust of wind when you scroll: scroll speed builds up a "wind" value that
+ * eases back to calm once you stop. Each polaroid swings from its tape at the
+ * top and its bottom edge lifts a little, every card with its own strength and
+ * rhythm so they ripple instead of moving in step. Runs only while the board
+ * is on screen, and not at all for people who ask for reduced motion.
+ */
+function useScrollWind(
+  table: RefObject<HTMLDivElement | null>,
+  cards: RefObject<(HTMLDivElement | null)[]>,
+  held: RefObject<number | null>,
+) {
+  useEffect(() => {
+    const board = table.current;
+    if (!board || prefersReducedMotion()) return;
+    // Per-card personality: how hard the wind catches it, flutter speed, phase.
+    const feel = POLAROIDS.map((_, i) => ({
+      amp: 0.65 + ((i * 37) % 7) / 10, // 0.65 - 1.25
+      freq: 2.1 + ((i * 53) % 9) / 6, // 2.1 - 3.4
+      phase: (i * 1.7) % (Math.PI * 2),
+    }));
+    let onScreen = false;
+    let lastY = window.scrollY;
+    let wind = 0;
+    let target = 0;
+    let raf = 0;
+    const MAX_SWING = 2.6; // degrees of rotation at full gust
+    const MAX_LIFT = 7; // degrees the bottom edge tips toward you
+
+    const frame = (now: number) => {
+      raf = 0;
+      const y = window.scrollY;
+      const v = y - lastY;
+      lastY = y;
+      // Faster scrolling = stronger gust; direction follows the scroll.
+      target = Math.max(-1, Math.min(1, v / 45));
+      wind += (target - wind) * (Math.abs(target) > Math.abs(wind) ? 0.12 : 0.028);
+      const t = now / 1000;
+      cards.current.forEach((el, i) => {
+        if (!el) return;
+        if (held.current === i) {
+          el.style.transform = '';
+          return;
+        }
+        const f = feel[i];
+        const flutter = 0.55 + 0.45 * Math.sin(t * f.freq + f.phase);
+        const swing = wind * MAX_SWING * f.amp * flutter;
+        const lift = Math.abs(wind) * MAX_LIFT * f.amp * (0.5 + 0.5 * Math.sin(t * f.freq * 1.3 + f.phase));
+        el.style.transform = `perspective(700px) rotateX(${lift.toFixed(2)}deg) rotate(${swing.toFixed(2)}deg)`;
+      });
+      // Keep animating while there is wind (or scrolling); rest when calm.
+      if (onScreen && (Math.abs(wind) > 0.002 || v !== 0)) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => {
+      if (onScreen && !raf) raf = requestAnimationFrame(frame);
+    };
+    const obs = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      lastY = window.scrollY;
+      kick();
+    });
+    obs.observe(board);
+    window.addEventListener('scroll', kick, { passive: true });
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', kick);
+      cancelAnimationFrame(raf);
+    };
+  }, [table, cards, held]);
+}
+
 function PhotoTable() {
   const [pos, setPos] = useState(() => POLAROIDS.map((p) => ({ x: 0, y: 0, r: p.r, z: 1 })));
   const [held, setHeld] = useState<number | null>(null);
@@ -36,6 +107,12 @@ function PhotoTable() {
   const top = useRef(POLAROIDS.length);
   const drag = useRef<{ i: number; sx: number; sy: number; ox: number; oy: number } | null>(null);
   const [tableRefIn, seen] = useInView<HTMLDivElement>(0.25);
+  const swayRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const heldRef = useRef<number | null>(null);
+  useEffect(() => {
+    heldRef.current = held;
+  }, [held]);
+  useScrollWind(tableRefIn, swayRefs, heldRef);
 
   const down = (i: number) => (e: ReactPointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -91,18 +168,22 @@ function PhotoTable() {
           onPointerUp={up}
           onPointerCancel={up}
         >
-          <div className="polaroid-inner">
-            <div className="polaroid-photo">
-              <Image
-                src={p.img!}
-                alt={p.caption}
-                fill
-                sizes="(max-width: 700px) 40vw, 18vw"
-                draggable={false}
-                style={p.focus ? { objectPosition: p.focus } : undefined}
-              />
+          <div className="polaroid-sway" ref={(el) => {
+            swayRefs.current[i] = el;
+          }}>
+            <div className="polaroid-inner">
+              <div className="polaroid-photo">
+                <Image
+                  src={p.img!}
+                  alt={p.caption}
+                  fill
+                  sizes="(max-width: 700px) 40vw, 18vw"
+                  draggable={false}
+                  style={p.focus ? { objectPosition: p.focus } : undefined}
+                />
+              </div>
+              <span className="polaroid-caption">{p.caption}</span>
             </div>
-            <span className="polaroid-caption">{p.caption}</span>
           </div>
         </div>
       ))}
