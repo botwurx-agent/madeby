@@ -43,7 +43,7 @@ export const TEAM: TeamMember[] = [
   {
     id: 'greg',
     name: 'Greg Lazcano',
-    title: 'Lighting Engineer',
+    title: 'Chief Lighting Engineer',
     roles: ['Gaffer'],
     short: 'Has lit every MadeBy set since day one. Economical, intentional, always beautiful.',
     portrait: { img: gregPortrait, focus: '50% 15%' },
